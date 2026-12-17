@@ -1,0 +1,12 @@
+**/db/
+**/incremental_db/
+**/work/
+**/.qsys_edit/
+**/*.wlf
+**/transcript
+**/modelsim.ini
+**/*.qws
+**/*.bak
+~$*
+.DS_Store
+Thumbs.db

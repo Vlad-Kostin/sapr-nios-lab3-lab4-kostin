@@ -1,0 +1,44 @@
+      2 [main] bash 22204 find_fast_cwd: WARNING: Couldn't compute FAST_CWD pointer.  Please report this problem to
+the public mailing list cygwin@cygwin.com
+]2;Altera Nios II EDS 13.0 [gcc4]nios2-bsp: Using C:/altera/13.0/nios2eds/sdk2/bin/bsp-set-defaults.tcl to set system-dependent settings.
+nios2-bsp: Creating new BSP because software/bsp/settings.bsp doesn't exist.
+nios2-bsp: Running "nios2-bsp-create-settings --sopc nios_system.sopcinfo --type hal --settings software/bsp/settings.bsp --bsp-dir software/bsp --script C:/altera/13.0/nios2eds/sdk2/bin/bsp-set-defaults.tcl  --set hal.enable_small_c_library true --set hal.enable_reduced_device_drivers true --set hal.enable_lightweight_device_driver_api true --set hal.max_file_descriptors 4 --set hal.enable_exit false --set hal.sys_clk_timer none --set hal.timestamp_timer none --set hal.make.bsp_cflags_optimization -Os"
+      1 [main] uname 20124 find_fast_cwd: WARNING: Couldn't compute FAST_CWD pointer.  Please report this problem to
+the public mailing list cygwin@cygwin.com
+INFO: Creating BSP settings file...
+INFO: nios2-bsp-create-settings --sopc nios_system.sopcinfo --type hal --settings software/bsp/settings.bsp --bsp-dir software/bsp --script C:/altera/13.0/nios2eds/sdk2/bin/bsp-set-defaults.tcl --set hal.enable_small_c_library true --set hal.enable_reduced_device_drivers true --set hal.enable_lightweight_device_driver_api true --set hal.max_file_descriptors 4 --set hal.enable_exit false --set hal.sys_clk_timer none --set hal.timestamp_timer none --set hal.make.bsp_cflags_optimization -Os 
+INFO: Initializing SOPC project local software IP
+INFO: [Info] <b>Q:/*</b> matched 50 files in 0,04 seconds
+INFO: [Info] <b>Q:/*/*_sw.tcl</b> matched 0 files in 0,02 seconds
+INFO: [Info] <b>Q:/ip/**/*_sw.tcl</b> matched 0 files in 0,00 seconds
+INFO: [Info] <b>Q:/../ip/**/*_sw.tcl</b> matched 0 files in 0,00 seconds
+INFO: Finished initializing SOPC project local software IP. Total time taken = 2 seconds
+INFO: Searching for BSP components with category: driver_element
+INFO: Searching for BSP components with category: software_package_element
+INFO: Loading drivers from ensemble report. 
+INFO: Finished loading drivers from ensemble report.
+INFO: Tcl message: "STDIO character device is jtag_uart"
+INFO: Tcl message: "System timer device is timer"
+INFO: Tcl message: "Default linker sections mapped to onchip_ram"
+INFO: Tcl message: "No bootloader located at the reset address."
+INFO: Tcl message: "Application ELF allowed to contain code at the reset address."
+INFO: Tcl message: "The alt_load() facility is enabled."
+INFO: Tcl message: "The .rwdata section is copied into RAM by alt_load()."
+INFO: Default memory regions will not be persisted in BSP Settings File.
+INFO: Generated file "Q:\software\bsp\settings.bsp"
+INFO: BSP settings file was created at location "Q:\software\bsp\settings.bsp".
+INFO: Generating BSP files...
+INFO: Generating BSP files in "Q:\software\bsp"
+INFO: Default memory regions will not be persisted in BSP Settings File.
+INFO: Generated file "Q:\software\bsp\settings.bsp"
+INFO: Generated file "Q:\software\bsp\summary.html"
+INFO: Generated file "Q:\software\bsp\Makefile"
+INFO: Generated file "Q:\software\bsp\mem_init.mk"
+INFO: Generated file "Q:\software\bsp\linker.x"
+INFO: Generated file "Q:\software\bsp\linker.h"
+INFO: Generated file "Q:\software\bsp\memory.gdb"
+INFO: Generated file "Q:\software\bsp\alt_sys_init.c"
+INFO: Generated file "Q:\software\bsp\system.h"
+INFO: Generated file "Q:\software\bsp\public.mk"
+INFO: Finished generating BSP files. Total time taken = 2 seconds
+INFO: BSP files generated in "Q:\software\bsp"

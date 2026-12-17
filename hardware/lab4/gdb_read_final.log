@@ -1,0 +1,10 @@
+main () at apb_demo.c:51
+51	        IOWR(LEDS_BASE, 0, leds);
+APB registers:
+0x9020:	0x00000009	0x03122026	0x4b4f5354	0x564c4144
+Software readback:
+0x427c <observed>:	0x00000009	0x03122026	0x4b4f5354	0x564c4144
+LED register:
+0x9030:	0x00000609
+Remote doesn't know how to detach
+putpkt: write failed: No such file or directory.

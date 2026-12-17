@@ -1,0 +1,330 @@
+
+traffic.elf:     file format elf32-littlenios2
+traffic.elf
+architecture: nios2, flags 0x00000112:
+EXEC_P, HAS_SYMS, D_PAGED
+start address 0x00004020
+
+Program Header:
+    LOAD off    0x00001000 vaddr 0x00004000 paddr 0x00004000 align 2**12
+         filesz 0x00000020 memsz 0x00000020 flags r-x
+    LOAD off    0x00001020 vaddr 0x00004020 paddr 0x00004020 align 2**12
+         filesz 0x00000294 memsz 0x00000294 flags r-x
+    LOAD off    0x000012b4 vaddr 0x000042b4 paddr 0x000042b8 align 2**12
+         filesz 0x00000004 memsz 0x00000004 flags rw-
+    LOAD off    0x000012bc vaddr 0x000042bc paddr 0x000042bc align 2**12
+         filesz 0x00000000 memsz 0x0000000c flags rw-
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .entry        00000020  00004000  00004000  00001000  2**5
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .text         00000264  00004020  00004020  00001020  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000030  00004284  00004284  00001284  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .rwdata       00000004  000042b4  000042b8  000012b4  2**2
+                  CONTENTS, ALLOC, LOAD, DATA, SMALL_DATA
+  4 .bss          0000000c  000042bc  000042bc  000012bc  2**2
+                  ALLOC, SMALL_DATA
+  5 .comment      00000023  00000000  00000000  000012b8  2**0
+                  CONTENTS, READONLY
+  6 .debug_aranges 00000128  00000000  00000000  000012e0  2**3
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_pubnames 00000169  00000000  00000000  00001408  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_info   0000084e  00000000  00000000  00001571  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_abbrev 000004ca  00000000  00000000  00001dbf  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_line   00000f07  00000000  00000000  00002289  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_frame  00000160  00000000  00000000  00003190  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_str    00000419  00000000  00000000  000032f0  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 13 .debug_loc    00000113  00000000  00000000  00003709  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 14 .debug_alt_sim_info 00000010  00000000  00000000  0000381c  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 15 .debug_ranges 00000040  00000000  00000000  00003830  2**3
+                  CONTENTS, READONLY, DEBUGGING
+ 16 .thread_model 00000003  00000000  00000000  0000453a  2**0
+                  CONTENTS, READONLY
+ 17 .cpu          00000003  00000000  00000000  0000453d  2**0
+                  CONTENTS, READONLY
+ 18 .qsys         00000001  00000000  00000000  00004540  2**0
+                  CONTENTS, READONLY
+ 19 .simulation_enabled 00000001  00000000  00000000  00004541  2**0
+                  CONTENTS, READONLY
+ 20 .stderr_dev   00000009  00000000  00000000  00004542  2**0
+                  CONTENTS, READONLY
+ 21 .stdin_dev    00000009  00000000  00000000  0000454b  2**0
+                  CONTENTS, READONLY
+ 22 .stdout_dev   00000009  00000000  00000000  00004554  2**0
+                  CONTENTS, READONLY
+ 23 .sopc_system_name 0000000b  00000000  00000000  0000455d  2**0
+                  CONTENTS, READONLY
+ 24 .jdi          0000490e  00000000  00000000  00004568  2**0
+                  CONTENTS, READONLY
+ 25 .sopcinfo     00033b11  00000000  00000000  00008e76  2**0
+                  CONTENTS, READONLY
+SYMBOL TABLE:
+00004000 l    d  .entry	00000000 .entry
+00004020 l    d  .text	00000000 .text
+00004284 l    d  .rodata	00000000 .rodata
+000042b4 l    d  .rwdata	00000000 .rwdata
+000042bc l    d  .bss	00000000 .bss
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .debug_aranges	00000000 .debug_aranges
+00000000 l    d  .debug_pubnames	00000000 .debug_pubnames
+00000000 l    d  .debug_info	00000000 .debug_info
+00000000 l    d  .debug_abbrev	00000000 .debug_abbrev
+00000000 l    d  .debug_line	00000000 .debug_line
+00000000 l    d  .debug_frame	00000000 .debug_frame
+00000000 l    d  .debug_str	00000000 .debug_str
+00000000 l    d  .debug_loc	00000000 .debug_loc
+00000000 l    d  .debug_alt_sim_info	00000000 .debug_alt_sim_info
+00000000 l    d  .debug_ranges	00000000 .debug_ranges
+00004058 l       .text	00000000 alt_after_alt_main
+00000000 l    df *ABS*	00000000 traffic.c
+0000405c l     F .text	00000014 show_phase
+00004284 l     O .rodata	00000030 cycle
+00000000 l    df *ABS*	00000000 alt_load.c
+00004154 l     F .text	00000020 alt_load_section
+00000000 l    df *ABS*	00000000 alt_main.c
+00000000 l    df *ABS*	00000000 alt_sys_init.c
+00000000 l    df *ABS*	00000000 alt_dcache_flush_all.c
+00000000 l    df *ABS*	00000000 alt_do_ctors.c
+00000000 l    df *ABS*	00000000 alt_icache_flush_all.c
+00000000 l    df *ABS*	00000000 altera_nios2_qsys_irq.c
+000041e0 g     F .text	00000030 alt_main
+000042b8 g       *ABS*	00000000 __flash_rwdata_start
+000042b4 g     O .rwdata	00000004 jtag_uart
+00004000 g     F .entry	0000000c __reset
+00004020 g       *ABS*	00000000 __flash_exceptions_start
+000042c0 g     O .bss	00000004 alt_argv
+0000c2b4 g       *ABS*	00000000 _gp
+000042c8 g       *ABS*	00000000 __bss_end
+00004234 g     F .text	00000004 alt_dcache_flush_all
+000042b8 g       *ABS*	00000000 __ram_rwdata_end
+000042b4 g       *ABS*	00000000 __ram_rodata_end
+000042c8 g       *ABS*	00000000 end
+00004284 g       *ABS*	00000000 __CTOR_LIST__
+00008000 g       *ABS*	00000000 __alt_stack_pointer
+00004020 g     F .text	0000003c _start
+00004210 g     F .text	00000004 alt_sys_init
+000042b4 g       *ABS*	00000000 __ram_rwdata_start
+00004284 g       *ABS*	00000000 __ram_rodata_start
+000042c8 g       *ABS*	00000000 __alt_stack_base
+000042bc g       *ABS*	00000000 __bss_start
+00004070 g     F .text	000000e4 main
+000042c4 g     O .bss	00000004 alt_envp
+00004284 g       *ABS*	00000000 __CTOR_END__
+00004284 g       *ABS*	00000000 __flash_rodata_start
+00004214 g     F .text	00000020 alt_irq_init
+000042bc g     O .bss	00000004 alt_argc
+00004020 g       *ABS*	00000000 __ram_exceptions_start
+000042b8 g       *ABS*	00000000 _edata
+000042c8 g       *ABS*	00000000 _end
+00004020 g       *ABS*	00000000 __ram_exceptions_end
+0000427c g     F .text	00000008 altera_nios2_qsys_irq_init
+00008000 g       *ABS*	00000000 __alt_data_end
+00004000 g       *ABS*	00000000 __alt_mem_onchip_ram
+0000400c g       .entry	00000000 _exit
+00004278 g     F .text	00000004 alt_icache_flush_all
+00004238 g     F .text	00000040 _do_ctors
+00004174 g     F .text	0000006c alt_load
+
+
+
+Disassembly of section .entry:
+
+00004000 <__reset>:
+    4000:	00400034 	movhi	at,0
+    4004:	08500814 	ori	at,at,16416
+    4008:	0800683a 	jmp	at
+
+0000400c <_exit>:
+	...
+
+Disassembly of section .text:
+
+00004020 <_start>:
+    4020:	06c00034 	movhi	sp,0
+    4024:	dee00014 	ori	sp,sp,32768
+    4028:	06800034 	movhi	gp,0
+    402c:	d6b0ad14 	ori	gp,gp,49844
+    4030:	00800034 	movhi	r2,0
+    4034:	1090af14 	ori	r2,r2,17084
+    4038:	00c00034 	movhi	r3,0
+    403c:	18d0b214 	ori	r3,r3,17096
+    4040:	10c00326 	beq	r2,r3,4050 <_start+0x30>
+    4044:	10000015 	stw	zero,0(r2)
+    4048:	10800104 	addi	r2,r2,4
+    404c:	10fffd36 	bltu	r2,r3,4044 <_start+0x24>
+    4050:	00041740 	call	4174 <alt_load>
+    4054:	00041e00 	call	41e0 <alt_main>
+
+00004058 <alt_after_alt_main>:
+    4058:	003fff06 	br	4058 <alt_after_alt_main>
+
+0000405c <show_phase>:
+    405c:	200491ba 	slli	r2,r4,6
+    4060:	00e40814 	movui	r3,36896
+    4064:	1104b03a 	or	r2,r2,r4
+    4068:	18800035 	stwio	r2,0(r3)
+    406c:	f800283a 	ret
+
+00004070 <main>:
+    4070:	defffd04 	addi	sp,sp,-12
+    4074:	dfc00215 	stw	ra,8(sp)
+    4078:	dc400115 	stw	r17,4(sp)
+    407c:	dc000015 	stw	r16,0(sp)
+    4080:	01000244 	movi	r4,9
+    4084:	000405c0 	call	405c <show_phase>
+    4088:	00800204 	movi	r2,8
+    408c:	01240114 	movui	r4,36868
+    4090:	20800035 	stwio	r2,0(r4)
+    4094:	00d2cfc4 	movi	r3,19263
+    4098:	00a40214 	movui	r2,36872
+    409c:	10c00035 	stwio	r3,0(r2)
+    40a0:	00c01304 	movi	r3,76
+    40a4:	00a40314 	movui	r2,36876
+    40a8:	10c00035 	stwio	r3,0(r2)
+    40ac:	00a40014 	movui	r2,36864
+    40b0:	10000035 	stwio	zero,0(r2)
+    40b4:	00800184 	movi	r2,6
+    40b8:	20800035 	stwio	r2,0(r4)
+    40bc:	0023883a 	mov	r17,zero
+    40c0:	882090fa 	slli	r16,r17,3
+    40c4:	00800034 	movhi	r2,0
+    40c8:	1090a104 	addi	r2,r2,17028
+    40cc:	80a1883a 	add	r16,r16,r2
+    40d0:	81000017 	ldw	r4,0(r16)
+    40d4:	000405c0 	call	405c <show_phase>
+    40d8:	80c00117 	ldw	r3,4(r16)
+    40dc:	01a40c14 	movui	r6,36912
+    40e0:	00001706 	br	4140 <main+0xd0>
+    40e4:	30800037 	ldwio	r2,0(r6)
+    40e8:	01640014 	movui	r5,36864
+    40ec:	1009883a 	mov	r4,r2
+    40f0:	1080200c 	andi	r2,r2,128
+    40f4:	10000c26 	beq	r2,zero,4128 <main+0xb8>
+    40f8:	00c00204 	movi	r3,8
+    40fc:	00a40114 	movui	r2,36868
+    4100:	10c00035 	stwio	r3,0(r2)
+    4104:	01640814 	movui	r5,36896
+    4108:	00e40c14 	movui	r3,36912
+    410c:	20803fcc 	andi	r2,r4,255
+    4110:	28800035 	stwio	r2,0(r5)
+    4114:	18800037 	ldwio	r2,0(r3)
+    4118:	1009883a 	mov	r4,r2
+    411c:	1080200c 	andi	r2,r2,128
+    4120:	103ffa1e 	bne	r2,zero,410c <main+0x9c>
+    4124:	003fd606 	br	4080 <main+0x10>
+    4128:	28800037 	ldwio	r2,0(r5)
+    412c:	1080004c 	andi	r2,r2,1
+    4130:	1005003a 	cmpeq	r2,r2,zero
+    4134:	1000021e 	bne	r2,zero,4140 <main+0xd0>
+    4138:	28000035 	stwio	zero,0(r5)
+    413c:	18ffffc4 	addi	r3,r3,-1
+    4140:	183fe81e 	bne	r3,zero,40e4 <main+0x74>
+    4144:	8c400044 	addi	r17,r17,1
+    4148:	00800184 	movi	r2,6
+    414c:	88bfdc1e 	bne	r17,r2,40c0 <main+0x50>
+    4150:	003fda06 	br	40bc <main+0x4c>
+
+00004154 <alt_load_section>:
+    4154:	2900051e 	bne	r5,r4,416c <alt_load_section+0x18>
+    4158:	f800283a 	ret
+    415c:	20800017 	ldw	r2,0(r4)
+    4160:	21000104 	addi	r4,r4,4
+    4164:	28800015 	stw	r2,0(r5)
+    4168:	29400104 	addi	r5,r5,4
+    416c:	29bffb1e 	bne	r5,r6,415c <alt_load_section+0x8>
+    4170:	f800283a 	ret
+
+00004174 <alt_load>:
+    4174:	deffff04 	addi	sp,sp,-4
+    4178:	01000034 	movhi	r4,0
+    417c:	2110ae04 	addi	r4,r4,17080
+    4180:	01400034 	movhi	r5,0
+    4184:	2950ad04 	addi	r5,r5,17076
+    4188:	01800034 	movhi	r6,0
+    418c:	3190ae04 	addi	r6,r6,17080
+    4190:	dfc00015 	stw	ra,0(sp)
+    4194:	00041540 	call	4154 <alt_load_section>
+    4198:	01000034 	movhi	r4,0
+    419c:	21100804 	addi	r4,r4,16416
+    41a0:	01400034 	movhi	r5,0
+    41a4:	29500804 	addi	r5,r5,16416
+    41a8:	01800034 	movhi	r6,0
+    41ac:	31900804 	addi	r6,r6,16416
+    41b0:	00041540 	call	4154 <alt_load_section>
+    41b4:	01000034 	movhi	r4,0
+    41b8:	2110a104 	addi	r4,r4,17028
+    41bc:	01400034 	movhi	r5,0
+    41c0:	2950a104 	addi	r5,r5,17028
+    41c4:	01800034 	movhi	r6,0
+    41c8:	3190ad04 	addi	r6,r6,17076
+    41cc:	00041540 	call	4154 <alt_load_section>
+    41d0:	00042340 	call	4234 <alt_dcache_flush_all>
+    41d4:	dfc00017 	ldw	ra,0(sp)
+    41d8:	dec00104 	addi	sp,sp,4
+    41dc:	00042781 	jmpi	4278 <alt_icache_flush_all>
+
+000041e0 <alt_main>:
+    41e0:	deffff04 	addi	sp,sp,-4
+    41e4:	0009883a 	mov	r4,zero
+    41e8:	dfc00015 	stw	ra,0(sp)
+    41ec:	00042140 	call	4214 <alt_irq_init>
+    41f0:	00042100 	call	4210 <alt_sys_init>
+    41f4:	00042380 	call	4238 <_do_ctors>
+    41f8:	d1200217 	ldw	r4,-32760(gp)
+    41fc:	d1600317 	ldw	r5,-32756(gp)
+    4200:	d1a00417 	ldw	r6,-32752(gp)
+    4204:	dfc00017 	ldw	ra,0(sp)
+    4208:	dec00104 	addi	sp,sp,4
+    420c:	00040701 	jmpi	4070 <main>
+
+00004210 <alt_sys_init>:
+    4210:	f800283a 	ret
+
+00004214 <alt_irq_init>:
+    4214:	deffff04 	addi	sp,sp,-4
+    4218:	dfc00015 	stw	ra,0(sp)
+    421c:	000427c0 	call	427c <altera_nios2_qsys_irq_init>
+    4220:	00800044 	movi	r2,1
+    4224:	1001703a 	wrctl	status,r2
+    4228:	dfc00017 	ldw	ra,0(sp)
+    422c:	dec00104 	addi	sp,sp,4
+    4230:	f800283a 	ret
+
+00004234 <alt_dcache_flush_all>:
+    4234:	f800283a 	ret
+
+00004238 <_do_ctors>:
+    4238:	defffe04 	addi	sp,sp,-8
+    423c:	dc000015 	stw	r16,0(sp)
+    4240:	04000034 	movhi	r16,0
+    4244:	8410a004 	addi	r16,r16,17024
+    4248:	dfc00115 	stw	ra,4(sp)
+    424c:	00000306 	br	425c <_do_ctors+0x24>
+    4250:	80800017 	ldw	r2,0(r16)
+    4254:	843fff04 	addi	r16,r16,-4
+    4258:	103ee83a 	callr	r2
+    425c:	00800034 	movhi	r2,0
+    4260:	1090a104 	addi	r2,r2,17028
+    4264:	80bffa2e 	bgeu	r16,r2,4250 <_do_ctors+0x18>
+    4268:	dfc00117 	ldw	ra,4(sp)
+    426c:	dc000017 	ldw	r16,0(sp)
+    4270:	dec00204 	addi	sp,sp,8
+    4274:	f800283a 	ret
+
+00004278 <alt_icache_flush_all>:
+    4278:	f800283a 	ret
+
+0000427c <altera_nios2_qsys_irq_init>:
+    427c:	000170fa 	wrctl	ienable,zero
+    4280:	f800283a 	ret

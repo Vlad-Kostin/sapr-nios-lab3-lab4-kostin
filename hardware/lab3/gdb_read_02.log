@@ -1,0 +1,7 @@
+0x00004120 in wait_phase () at traffic.c:70
+70	            } while ((switches & MIRROR_SWITCH) != 0u);
+LED register: 0x9020:	0x000000f9
+Switch register: 0x9030:	0x000000ff
+Timer status: 0x9000:	0x0000
+Remote doesn't know how to detach
+putpkt: write failed: No such file or directory.

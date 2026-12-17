@@ -1,0 +1,16 @@
+Fitter Status : Successful - Thu Dec 10 14:01:26 2026
+Quartus II 64-Bit Version : 13.0.0 Build 156 04/24/2013 SJ Web Edition
+Revision Name : lab4_top
+Top-level Entity Name : lab4_top
+Family : Cyclone II
+Device : EP2C20F484C7
+Timing Models : Final
+Total logic elements : 2,056 / 18,752 ( 11 % )
+    Total combinational functions : 1,802 / 18,752 ( 10 % )
+    Dedicated logic registers : 1,301 / 18,752 ( 7 % )
+Total registers : 1301
+Total pins : 22 / 315 ( 7 % )
+Total virtual pins : 0
+Total memory bits : 142,336 / 239,616 ( 59 % )
+Embedded Multiplier 9-bit elements : 0 / 52 ( 0 % )
+Total PLLs : 0 / 4 ( 0 % )

@@ -1,0 +1,5 @@
+0x000040ec in main () at apb_demo.c:50
+50	        IOWR(LEDS_BASE, 0, leds);
+0x9020:	0x11111111	0x22222222	0x33333333	0x44444444
+Remote doesn't know how to detach
+putpkt: write failed: No such file or directory.

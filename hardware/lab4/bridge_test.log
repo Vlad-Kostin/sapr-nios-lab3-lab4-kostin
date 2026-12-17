@@ -1,0 +1,44 @@
+Reading C:/altera/13.0/modelsim_ase/tcl/vsim/pref.tcl 
+
+# 10.1d
+
+# do scripts/run_bridge_test.do 
+# if {[file exists work]} {vdel -lib work -all}
+# vlib work
+# vmap work work
+# Modifying modelsim.ini
+# vlog -sv rtl/apb_slave.sv rtl/apb_top.sv rtl/apb_avalon_bridge.sv tb/apb_avalon_bridge_tb.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module apb_slave
+# -- Compiling module apb_top
+# -- Compiling module apb_avalon_bridge
+# -- Compiling module apb_avalon_bridge_tb
+# 
+# Top level modules:
+# 	apb_avalon_bridge_tb
+# vsim -voptargs=+acc work.apb_avalon_bridge_tb -wlf apb_bridge.wlf
+# vsim -voptargs=+acc -wlf apb_bridge.wlf work.apb_avalon_bridge_tb 
+# Loading sv_std.std
+# Loading work.apb_avalon_bridge_tb
+# Loading work.apb_avalon_bridge
+# Loading work.apb_top
+# Loading work.apb_slave
+# log /apb_avalon_bridge_tb/*
+# run 2 us
+# 130000 APB  READ addr=00000000 data=00000000 error=0
+# 230000 APB  READ addr=00000004 data=00000000 error=0
+# 330000 APB  READ addr=00000008 data=00000000 error=0
+# 430000 APB  READ addr=0000000c data=00000000 error=0
+# 530000 APB WRITE addr=00000000 data=00000009 error=0
+# 630000 APB WRITE addr=00000004 data=03122026 error=0
+# 730000 APB WRITE addr=00000008 data=4b4f5354 error=0
+# 830000 APB WRITE addr=0000000c data=564c4144 error=0
+# 930000 APB  READ addr=00000000 data=00000009 error=0
+# 1030000 APB  READ addr=00000004 data=03122026 error=0
+# 1130000 APB  READ addr=00000008 data=4b4f5354 error=0
+# 1230000 APB  READ addr=0000000c data=564c4144 error=0
+# PASS: Avalon-MM writes and reads match all four APB registers
+# if {[examine -radix unsigned /apb_avalon_bridge_tb/passed] != 1} {quit -code 1}
+# puts "PASS: Avalon-MM to APB bridge"
+PASS: Avalon-MM to APB bridge
+# quit -code 0

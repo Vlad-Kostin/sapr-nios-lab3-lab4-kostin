@@ -1,0 +1,88 @@
+package require -exact qsys 13.0
+
+create_system nios_system
+set_project_property DEVICE_FAMILY {Cyclone II}
+
+add_instance clk clock_source 13.0
+set_instance_parameter_value clk clockFrequency 50000000
+set_instance_parameter_value clk clockFrequencyKnown true
+set_instance_parameter_value clk resetSynchronousEdges NONE
+add_interface clk clock end
+set_interface_property clk EXPORT_OF clk.clk_in
+add_instance reset_bridge altera_reset_bridge 13.0
+set_instance_parameter_value reset_bridge ACTIVE_LOW_RESET 1
+set_instance_parameter_value reset_bridge SYNCHRONOUS_EDGES none
+set_instance_parameter_value reset_bridge NUM_RESET_OUTPUTS 1
+add_interface reset reset end
+set_interface_property reset EXPORT_OF reset_bridge.in_reset
+
+add_instance onchip_ram altera_avalon_onchip_memory2 13.0
+set_instance_parameter_value onchip_ram dataWidth 32
+set_instance_parameter_value onchip_ram memorySize 16384
+set_instance_parameter_value onchip_ram dualPort false
+set_instance_parameter_value onchip_ram writable true
+set_instance_parameter_value onchip_ram initMemContent true
+set_instance_parameter_value onchip_ram allowInSystemMemoryContentEditor false
+set_instance_parameter_value onchip_ram initializationFileName onchip_ram
+set_instance_parameter_value onchip_ram autoInitializationFileName nios_system_onchip_ram
+set_instance_parameter_value onchip_ram deviceFamily {Cyclone II}
+
+add_instance cpu altera_nios2_qsys 13.0
+set_instance_parameter_value cpu impl Tiny
+set_instance_parameter_value cpu resetSlave onchip_ram.s1
+set_instance_parameter_value cpu exceptionSlave onchip_ram.s1
+set_instance_parameter_value cpu resetOffset 0
+set_instance_parameter_value cpu exceptionOffset 32
+set_instance_parameter_value cpu debug_level Level1
+set_instance_parameter_value cpu deviceFamilyName {Cyclone II}
+
+add_instance timer altera_avalon_timer 13.0
+set_instance_parameter_value timer alwaysRun false
+set_instance_parameter_value timer counterSize 32
+set_instance_parameter_value timer fixedPeriod false
+set_instance_parameter_value timer period 1
+set_instance_parameter_value timer periodUnits MSEC
+set_instance_parameter_value timer snapshot true
+set_instance_parameter_value timer systemFrequency 50000000
+set_instance_parameter_value timer timerPreset FULL_FEATURED
+
+add_instance switches altera_avalon_pio 13.0
+set_instance_parameter_value switches direction Input
+set_instance_parameter_value switches width 8
+set_instance_parameter_value switches captureEdge false
+set_instance_parameter_value switches edgeType NONE
+
+add_instance leds altera_avalon_pio 13.0
+set_instance_parameter_value leds direction Output
+set_instance_parameter_value leds width 12
+
+add_instance jtag_uart altera_avalon_jtag_uart 13.0
+set_instance_parameter_value jtag_uart readBufferDepth 64
+set_instance_parameter_value jtag_uart writeBufferDepth 64
+set_instance_parameter_value jtag_uart readIRQThreshold 8
+set_instance_parameter_value jtag_uart writeIRQThreshold 8
+
+foreach block {cpu timer switches leds jtag_uart} {
+    add_connection clk.clk ${block}.clk
+}
+add_connection clk.clk onchip_ram.clk1
+add_connection reset_bridge.out_reset clk.clk_in_reset
+foreach reset_port {cpu.reset_n onchip_ram.reset1 timer.reset switches.reset leds.reset jtag_uart.reset} {
+    add_connection reset_bridge.out_reset ${reset_port}
+}
+add_connection cpu.instruction_master onchip_ram.s1
+add_connection cpu.data_master onchip_ram.s1
+add_connection cpu.instruction_master cpu.jtag_debug_module
+add_connection cpu.data_master cpu.jtag_debug_module
+add_connection cpu.data_master timer.s1
+add_connection cpu.data_master switches.s1
+add_connection cpu.data_master leds.s1
+add_connection cpu.data_master jtag_uart.avalon_jtag_slave
+
+add_interface switches conduit end
+set_interface_property switches EXPORT_OF switches.external_connection
+add_interface leds conduit end
+set_interface_property leds EXPORT_OF leds.external_connection
+
+auto_assign_system_base_addresses
+save_system [file join [file dirname [info script]] nios_system.qsys]

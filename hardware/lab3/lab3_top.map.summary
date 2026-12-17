@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Thu Dec 03 18:56:05 2026
+Quartus II 64-Bit Version : 13.0.0 Build 156 04/24/2013 SJ Web Edition
+Revision Name : lab3_top
+Top-level Entity Name : lab3_top
+Family : Cyclone II
+Total logic elements : 1,950
+    Total combinational functions : 1,699
+    Dedicated logic registers : 1,065
+Total registers : 1065
+Total pins : 22
+Total virtual pins : 0
+Total memory bits : 142,336
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

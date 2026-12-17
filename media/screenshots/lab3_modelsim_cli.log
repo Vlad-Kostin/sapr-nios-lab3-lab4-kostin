@@ -1,0 +1,32 @@
+Reading C:/altera/13.0/modelsim_ase/tcl/vsim/pref.tcl 
+
+# 10.1d
+
+# do scripts/run_traffic_test.do 
+# cd R:/
+# if {[file exists work]} {vdel -lib work -all}
+# vlib work
+# vmap work work
+# Copying C:\altera\13.0\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# ** Warning: Copied C:\altera\13.0\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+#          Updated modelsim.ini.
+# vlog -sv tb/traffic_phase_tb.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module traffic_phase_tb
+# 
+# Top level modules:
+# 	traffic_phase_tb
+# vsim -voptargs=+acc work.traffic_phase_tb -wlf traffic_phase.wlf
+# vsim -voptargs=+acc -wlf traffic_phase.wlf work.traffic_phase_tb 
+# Loading sv_std.std
+# Loading work.traffic_phase_tb
+# log /traffic_phase_tb/*
+# run -all
+# 0 ns traffic LED=249 phase=0 ticks=10
+# 10000 ns traffic LED=30c phase=1 ticks=100
+# 110000 ns traffic LED=28a phase=2 ticks=20
+# 130000 ns traffic LED=249 phase=3 ticks=10
+# 140000 ns traffic LED=861 phase=4 ticks=60
+# 200000 ns traffic LED=451 phase=5 ticks=20
+# PASS: six phases, 22 s cycle, safe signals, mirrored directions and PIO mask
